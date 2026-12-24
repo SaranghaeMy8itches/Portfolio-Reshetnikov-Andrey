@@ -11,7 +11,7 @@ import {
 export type Lang = 'ru' | 'en'
 export type Localized = Record<Lang, string>
 
-const STORAGE_KEY = 'portfolio-lang'
+const STORAGE_KEY = 'portfolio-lang-choice'
 
 const TITLES: Record<Lang, string> = {
   ru: 'Andrey Reshetnikov — мультидисциплинарный дизайнер',
@@ -30,9 +30,11 @@ function readStored(): Lang {
     const s = localStorage.getItem(STORAGE_KEY)
     if (s === 'ru' || s === 'en') return s
   } catch {
-    /* storage blocked — default to English */
+    /* storage blocked — fall back to the browser language */
   }
-  return 'en'
+  // язык браузера: русский — русская версия, любой другой — английская
+  const preferred = navigator.languages?.[0] || navigator.language || ''
+  return preferred.toLowerCase().startsWith('ru') ? 'ru' : 'en'
 }
 
 export function LangProvider({ children }: { children: ReactNode }) {
@@ -42,14 +44,18 @@ export function LangProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = lang
     document.title = TITLES[lang]
     document.body.classList.toggle('is-en', lang === 'en')
+  }, [lang])
+
+  // запоминаем только то, что посетитель выбрал сам переключателем
+  const toggle = useCallback(() => {
+    const next: Lang = lang === 'ru' ? 'en' : 'ru'
+    setLang(next)
     try {
-      localStorage.setItem(STORAGE_KEY, lang)
+      localStorage.setItem(STORAGE_KEY, next)
     } catch {
       /* ignore write failures */
     }
   }, [lang])
-
-  const toggle = useCallback(() => setLang((p) => (p === 'ru' ? 'en' : 'ru')), [])
   const value = useMemo(() => ({ lang, toggle }), [lang, toggle])
 
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>

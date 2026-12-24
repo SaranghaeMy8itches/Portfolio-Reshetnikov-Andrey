@@ -1,6 +1,7 @@
 import { useLang } from '../i18n'
 import { ui } from '../data/content'
 import { T } from './T'
+import { CvButton } from './CvButton'
 
 export function Contact() {
   const { lang } = useLang()
@@ -24,6 +25,7 @@ export function Contact() {
               </li>
             ))}
           </ul>
+          <CvButton />
         </div>
       </div>
     </section>

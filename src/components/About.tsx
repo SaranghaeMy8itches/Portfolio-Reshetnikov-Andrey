@@ -7,8 +7,7 @@ export function About() {
 
   return (
     <section id="about">
-      <div className="wrap reveal-rise" id="aboutReveal">
-        <span className="eyebrow">{about.eyebrow[lang]}</span>
+      <div className="wrap">
         <h2>{about.h2[lang]}</h2>
         <div className="about-grid">
           <div className="about-side">

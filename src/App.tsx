@@ -9,6 +9,7 @@ import { Education } from './components/Education'
 import { Experience } from './components/Experience'
 import { Brands } from './components/Brands'
 import { Works } from './components/Works'
+import { WebProjects } from './components/WebProjects'
 import { Contact } from './components/Contact'
 
 export default function App() {
@@ -28,11 +29,17 @@ export default function App() {
 
       <Nav />
       <Hero />
-      <About />
-      <Education />
-      <Experience />
-      <Brands />
+      {/* первый блок после hero: «всплывает» по мере разлёта имени */}
+      <div id="intro">
+        <div className="reveal-rise" id="aboutReveal">
+          <Brands />
+        </div>
+      </div>
+      <WebProjects />
       <Works />
+      <About />
+      <Experience />
+      <Education />
       <Contact />
 
       <footer>{ui.footer[lang]}</footer>

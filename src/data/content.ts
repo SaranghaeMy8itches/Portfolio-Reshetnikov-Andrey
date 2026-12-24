@@ -51,7 +51,7 @@ import work_work8_3 from '../assets/works/work8-3.jpg'
 import portrait from '../assets/portrait.jpg'
 
 export interface BrandLogo { src: string; cls: string; alt: string }
-export interface WorkImage { src: string; cls: string; alt: string }
+export interface WorkImage { src: string; cls: string; alt: string; scroll?: boolean }
 export interface Work { speed: number; rot: number; title: Localized; h3Long: boolean; desc: Localized; steps: Localized[]; imgs: WorkImage[] }
 export interface TimelineItem { years: Localized; title: Localized; place: Localized }
 export interface Skillset { type: 'plain' | 'lang'; title: Localized; items: Localized[] }
@@ -97,7 +97,7 @@ export const works: Work[] = [
   {
     speed: 120.0, rot: 3.0, h3Long: false,
     title: { ru: "Gorilla: торговые дисплеи", en: "Gorilla: retail displays" },
-    desc: { ru: "Разработка дизайна и конструкции: Бренд зоны, дисплеи, торговые паллеты, холдеры и т.д.", en: "Design and construction development: brand zones, displays, retail pallets, holders and more." },
+    desc: { ru: "Разработка дизайна и конструкции: бренд-зоны, дисплеи, торговые паллеты, холдеры и т.д.", en: "Design and construction development: brand zones, displays, retail pallets, holders and more." },
     steps: [
       { ru: "Проработка конструктива под требования площадки и логистику.", en: "Engineering the structures around venue requirements and logistics." },
       { ru: "3D-визуализации для согласования с заказчиком.", en: "3D visualisations for client sign-off." },
@@ -158,7 +158,7 @@ export const works: Work[] = [
   {
     speed: 95.0, rot: -2.0, h3Long: false,
     title: { ru: "TYTAN: конференция дистрибьюторов 2025", en: "TYTAN: distributor conference 2025" },
-    desc: { ru: "Разработка дизайна полиграфических материалов: Листовки, лифлеты, открытки, металлические пины, плакетки и статуэтки", en: "Design of print materials: leaflets, folders, cards, metal pins, plaques and awards." },
+    desc: { ru: "Разработка дизайна полиграфических материалов: листовки, лифлеты, открытки, металлические пины, плакетки и статуэтки", en: "Design of print materials: leaflets, folders, cards, metal pins, plaques and awards." },
     steps: [
       { ru: "Единый визуальный язык конференции по брендбуку TYTAN.", en: "A unified visual language for the conference, based on the TYTAN brandbook." },
       { ru: "Комплект носителей: от печатной полиграфии до сувенирки и наград.", en: "A full set of carriers: from print to merch and awards." },
@@ -191,7 +191,7 @@ export const works: Work[] = [
   {
     speed: 130.0, rot: -1.5, h3Long: false,
     title: { ru: "Демонстрационные стенды Apple", en: "Apple demonstration stands" },
-    desc: { ru: "Проектирование конструкции стенда и техническая адаптация предоставленных заказчиком графических материалов под формат лайтбокс и полный цикл создания информационных материалов.", en: "Stand construction design and technical adaptation of the client's supplied artwork for the lightbox format, plus the full cycle of producing informational materials." },
+    desc: { ru: "Проектирование конструкции стенда и техническая адаптация предоставленных заказчиком графических материалов под формат лайтбокса и полный цикл создания информационных материалов.", en: "Stand construction design and technical adaptation of the client's supplied artwork for the lightbox format, plus the full cycle of producing informational materials." },
     steps: [
       { ru: "Проектирование конструкции стенда и стола под площадку.", en: "Designing the stand and table construction for the venue." },
       { ru: "Адаптация графики заказчика под формат лайтбокса.", en: "Adapting the client's artwork to the lightbox format." },
@@ -221,7 +221,7 @@ export const academic: TimelineItem[] = [
 ]
 
 export const experience: TimelineItem[] = [
-  { years: { ru: "Май 2025 — Сен 2026", en: "May 2025 — Sep 2026" }, title: { ru: "Графический дизайнер · «Bocharoff»", en: "Graphic Designer · «Bocharoff»" }, place: { ru: "Алматы, Казахстан. Разрабатывал визуальные концепции рекламных конструкций, POS-материалов, выставочных стендов и промо-мерча. Создавал концепт-арт и визуализации мобильных промо-зон и ритейл-уголков для уличных фестивалей и выездных мероприятий. Адаптировал дизайн под технические ограничения — оптимизировал конструкции по компактности, лёгкости и эстетике без потери функциональности. Разрабатывал фирменный стиль и адаптировал брендбуки клиентов под нестандартные рекламные носители. Вёл комплексную допечатную подготовку макетов для широкоформатной, интерьерной, УФ- и шелкотрафаретной печати, адаптируя макеты под особенности каждого материала. Проверял цветопробы и тесно работал с производственным отделом и печатниками.", en: "Almaty, Kazakhstan. Developing visual concepts for advertising structures, POS materials, exhibition stands and promotional merchandise. Creating concept art and visualizations for mobile promo zones and retail corners at outdoor festivals and off-site events. Adapting designs to technical constraints — optimizing structures for compactness, lightness and aesthetics without compromising functionality. Developing corporate identity and adapting clients' brandbooks for non-standard advertising media. Comprehensive pre-press for large-format, interior, UV and silkscreen printing, adapting layouts to the specifics of each material. Reviewing colour proofs and working closely with the production department and print technicians." } },
+  { years: { ru: "Май 2025 — Сен 2026", en: "May 2025 — Sep 2026" }, title: { ru: "Графический дизайнер · «Bocharoff»", en: "Graphic Designer · «Bocharoff»" }, place: { ru: "Алматы, Казахстан. Разрабатывал визуальные концепции рекламных конструкций, POS-материалов, выставочных стендов и промо-мерча. Создавал концепт-арт и визуализации мобильных промо-зон и ритейл-уголков для уличных фестивалей и выездных мероприятий. Адаптировал дизайн под технические ограничения — оптимизировал конструкции по компактности, лёгкости и эстетике без потери функциональности. Разрабатывал фирменный стиль и адаптировал брендбуки клиентов под нестандартные рекламные носители. Вёл комплексную допечатную подготовку макетов для широкоформатной, интерьерной, УФ- и шелкотрафаретной печати, адаптируя макеты под особенности каждого материала. Проверял цветопробы и тесно работал с производственным отделом и печатниками.", en: "Almaty, Kazakhstan. Developed visual concepts for advertising structures, POS materials, exhibition stands and promotional merchandise. Created concept art and visualizations for mobile promo zones and retail corners at outdoor festivals and off-site events. Adapted designs to technical constraints — optimizing structures for compactness, lightness and aesthetics without compromising functionality. Developed corporate identity and adapted clients' brandbooks for non-standard advertising media. Handled comprehensive pre-press for large-format, interior, UV and silkscreen printing, adapting layouts to the specifics of each material. Reviewed colour proofs and worked closely with the production department and print technicians." } },
   { years: { ru: "Сен 2023 — Янв 2025", en: "Sep 2023 — Jan 2025" }, title: { ru: "Фриланс · UpWork, Freelancer", en: "Freelance · UpWork, Freelancer" }, place: { ru: "Выполнял широкий спектр заказов, которые находил на UpWork, Freelancer и в Telegram. В основном — дизайн логотипов, ретушь фото, а также правки и обновления дизайна.", en: "Handled a wide range of orders sourced through UpWork, Freelancer and Telegram. Mainly logo design, photo retouching, and design fixes and updates." } },
   { years: { ru: "Март 2023 — Янв 2024", en: "Mar 2023 — Jan 2024" }, title: { ru: "Графический дизайнер · «OL Print»", en: "Graphic Designer · «OL Print»" }, place: { ru: "Батуми, Грузия. Ежедневно общался с клиентами, чтобы максимально точно закрыть их задачи. Разрабатывал разнообразную печатную продукцию — визитки, баннеры, флаеры, рекламу в транспорте и др., — готовил её к производству и/или участвовал в нём, а также готовил финальные макеты к печати.", en: "Batumi, Georgia. Worked with clients daily to meet their needs at the highest level. Designed a range of print products — business cards, banners, flyers, transit ads and more — prepared them for and/or oversaw production, and prepared final artwork for manufacture." } },
   { years: { ru: "Май 2021 — Янв 2022", en: "May 2021 — Jan 2022" }, title: { ru: "Стажёр front-end разработчик · ООО «M52»", en: "Front-End Developer Intern · LLC «M52»" }, place: { ru: "Санкт-Петербург, Россия. Участвовал в разработке сайта российской интернет-компании, а также в проработке дизайна.", en: "St. Petersburg, Russia. Helped develop the website of a Russian internet company, and took part in the design work." } },
@@ -229,7 +229,7 @@ export const experience: TimelineItem[] = [
 
 export const about = {
   eyebrow: { ru: "Обо мне", en: "About" },
-  h2: { ru: "Тут немножко про меня :)", en: "A little bit about me :)" },
+  h2: { ru: "Обо мне", en: "About me" },
   intro: { ru: "Привет! Я Андрей. Ищу позицию в компании, где смогу применить свои дизайнерские навыки, участвовать в решении сложных задач, создавать уникальные визуальные решения и помогать вовремя доводить проекты до конца.", en: "Hi! I am Andrey. Seeking a position in a company where I can apply my design skills, contribute to solving complex problems, develop unique visual solutions, and support the timely completion of projects." },
   facts: [
     { value: "5", label: { ru: "лет в дизайне", en: "years in design" } },
@@ -270,8 +270,6 @@ export const about = {
         { ru: "Коммуникабельность", en: "Communicative" },
         { ru: "Гибкость", en: "Flexible" },
         { ru: "Быстрая обучаемость", en: "Quick learning" },
-        { ru: "Технологичность", en: "Tech-savvy" },
-        { ru: "В тренде", en: "Trend-aligned" },
       ],
     },
     {
@@ -279,7 +277,7 @@ export const about = {
       title: { ru: "Языки", en: "Languages" },
       items: [
         { ru: "Русский — <span class='lvl'>C2</span> <span class='note'>(Proficiency)</span>", en: "Russian — <span class='lvl'>C2</span> <span class='note'>(Proficiency)</span>" },
-        { ru: "Английский — <span class='lvl'>B2</span> <span class='note'>(Upper-Intermediate)</span>", en: "English — <span class='lvl'>B2</span> <span class='note'>(Upper-Intermediate)</span>" },
+        { ru: "Английский — <span class='lvl'>B1</span> <span class='note'>(Intermediate)</span>", en: "English — <span class='lvl'>B1</span> <span class='note'>(Intermediate)</span>" },
         { ru: "Немецкий — <span class='lvl'>A1</span> <span class='note'>(Elementary)</span>", en: "German — <span class='lvl'>A1</span> <span class='note'>(Elementary)</span>" },
         { ru: "Грузинский — <span class='lvl'>A1</span> <span class='note'>(Elementary)</span>", en: "Georgian — <span class='lvl'>A1</span> <span class='note'>(Elementary)</span>" },
       ],
@@ -290,24 +288,30 @@ export const about = {
 export const ui = {
   brandsTitle: { ru: "Бренды, с которыми я работал", en: "Brands I've worked with" },
   nav: [
+    { href: "#web", label: { ru: "Веб и UI", en: "Web & UI" } },
+    { href: "#works", label: { ru: "Бренд и печать", en: "Brand & Print" } },
     { href: "#about", label: { ru: "Обо мне", en: "About" } },
-    { href: "#education", label: { ru: "Образование", en: "Education" } },
     { href: "#experience", label: { ru: "Опыт", en: "Experience" } },
-    { href: "#works", label: { ru: "Работы", en: "Works" } },
+    { href: "#education", label: { ru: "Образование", en: "Education" } },
     { href: "#contact", label: { ru: "Контакты", en: "Contact" } },
   ],
   eduTitles: [{ ru: "Образование", en: "Education" }, { ru: "Учебные проекты", en: "Academic projects" }] as const,
   education: { eyebrow: { ru: "Бэкграунд", en: "Background" }, h2: { ru: "Образование и<br>учебные проекты", en: "Education &amp;<br>academic projects" } },
   experience: { eyebrow: { ru: "Карьера", en: "Career" }, h2: { ru: "Опыт работы", en: "Experience" } },
-  works: { eyebrow: { ru: "Портфолио", en: "Portfolio" }, h2: { ru: "Работы", en: "Works" } },
-  contact: { eyebrow: { ru: "Контакты", en: "Contacts" }, h2: { ru: "Открыт для новых задач<br>и рабочих предложений.", en: "Open to new challenges<br>and work opportunities." }, sub: { ru: "Выберите удобный способ связи, отвечаю везде :)", en: "Pick whatever channel suits you — I answer everywhere :)" } },
+  works: { eyebrow: { ru: "Портфолио", en: "Portfolio" }, h2: { ru: "Бренд и печать", en: "Brand & Print" } },
+  contact: { eyebrow: { ru: "Контакты", en: "Contacts" }, h2: { ru: "Открыт для новых задач<br>и рабочих предложений.", en: "Open to new challenges<br>and work opportunities." }, sub: { ru: "Выберите удобный способ связи, отвечаю везде.", en: "Pick whatever channel suits you — I answer everywhere." } },
   email: "resh.and.ray@gmail.com",
   socials: [
     { href: "https://t.me/Ywj637sN20", label: "Telegram" },
     { href: "https://www.linkedin.com/in/andrey-reshetnikov-46228a251/", label: "LinkedIn" },
   ],
+  heroRole: { ru: "Мультидисциплинарный дизайнер", en: "Multidisciplinary designer" },
+  role: { ru: "Роль", en: "Role" },
+  cv: { ru: "Скачать резюме", en: "Download CV" },
+  result: { ru: "Результат", en: "Result" },
+  tools: { ru: "Инструменты", en: "Tools" },
   process: { ru: "Процесс", en: "Process" },
-  footer: { ru: "© 2026 Andrey Reshetnikov — мультидисциплинарный дизайнер", en: "© 2026 Andrey Reshetnikov — multidisciplinary designer" },
-  sideLabels: [{ ru: "Мультидисциплинарный дизайнер", en: "Multidisciplinary designer" }, { ru: "Портфолио · 2026", en: "Portfolio · 2026" }] as const,
+  footer: { ru: `© ${new Date().getFullYear()} Andrey Reshetnikov — мультидисциплинарный дизайнер`, en: `© ${new Date().getFullYear()} Andrey Reshetnikov — multidisciplinary designer` },
+  sideLabels: [{ ru: "Web · UI · Бренд", en: "Web · UI · Brand" }, { ru: `Портфолио · ${new Date().getFullYear()}`, en: `Portfolio · ${new Date().getFullYear()}` }] as const,
 }
 

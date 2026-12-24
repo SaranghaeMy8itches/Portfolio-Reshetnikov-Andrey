@@ -66,6 +66,7 @@ export function useHeroSplit() {
       if (role) {
         role.style.setProperty('--ry', (95 * e * vh).toFixed(1) + 'px')
         role.style.setProperty('--ropacity', (1 - Math.min(1, e * 1.5)).toFixed(3))
+        role.style.visibility = e > 0.6 ? 'hidden' : ''
       }
       rings.forEach((r, i) => {
         const t = ringTo[i] || ringTo[0]

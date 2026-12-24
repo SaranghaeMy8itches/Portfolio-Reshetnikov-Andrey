@@ -22,10 +22,15 @@ export function Nav() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false)
     }
+    const onOutside = (e: PointerEvent) => {
+      if (!(e.target as Element).closest('nav')) setOpen(false)
+    }
     document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onOutside)
     document.body.classList.add('nav-open')
     return () => {
       document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onOutside)
       document.body.classList.remove('nav-open')
     }
   }, [open])

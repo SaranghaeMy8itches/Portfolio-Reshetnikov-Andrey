@@ -1,38 +1,35 @@
+import { useState } from 'react'
 import { useLang } from '../i18n'
 import { works, ui, type Work } from '../data/content'
 import { Gallery } from './Gallery'
+import { Process } from './Process'
 import { T } from './T'
 
 function WorkCard({ work }: { work: Work }) {
   const { lang } = useLang()
-  const single = work.imgs.length === 1
+  const [slide, setSlide] = useState(0)
 
   return (
     <article className="work" data-speed={work.speed} data-rot={work.rot}>
       <div className="work-visual">
-        {single ? (
-          <img
-            className={work.imgs[0].cls}
-            src={work.imgs[0].src}
-            alt={work.imgs[0].alt}
-            loading="lazy"
-          />
-        ) : (
-          <Gallery imgs={work.imgs} />
-        )}
+        <Gallery imgs={work.imgs} onChange={setSlide} title={work.title[lang].replace(/<br\s*\/?>/g, ' ')} />
       </div>
+      {work.imgs.length > 1 && (
+        <p className="work-count" aria-live="polite">
+          {slide + 1} / {work.imgs.length}
+        </p>
+      )}
       <div className="work-body">
         {/* Заголовок может содержать <br> */}
         <T as="h3" className={work.h3Long ? 'h3-long' : undefined} value={work.title} />
         <p>{work.desc[lang]}</p>
-        <details>
-          <summary>{ui.process[lang]}</summary>
+        <Process>
           <ol>
             {work.steps.map((s, i) => (
               <li key={i}>{s[lang]}</li>
             ))}
           </ol>
-        </details>
+        </Process>
       </div>
     </article>
   )
