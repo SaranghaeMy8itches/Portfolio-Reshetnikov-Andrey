@@ -112,6 +112,7 @@ export const webProjects: WebProject[] = [
       { ru: 'Улучшение визуальной иерархии и организации элементов.', en: 'Improved the visual hierarchy and organisation of elements.' },
       { ru: 'Проектирование пользовательского сценария архивации чатов.', en: 'Designed the user flow for archiving chats.' },
       { ru: 'Разработка интерфейсов для управления архивированными диалогами.', en: 'Designed screens for managing archived conversations.' },
+      { ru: 'Сборка рабочих кликабельных прототипов.', en: 'Built working clickable prototypes.' },
     ],
     parts: [
       {
